@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>The Wedding Times</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 15mm;
+            background-color: #f6f3eb;
+            /* Vintage newspaper background */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* body {
+            font-family: 'Times New Roman', Times, serif;
+            color: #2b2b2b;
+            margin: 0;
+            padding: 0;
+            background-color: #f6f3eb;
+        } */
+        body {
+            font-family: 'Merriweather', serif;
+            /* CHANGED THIS LINE */
+            color: #2b2b2b;
+            margin: 0;
+            padding: 0;
+            background-color: #fff7f7;
+        }
+
+        .newspaper-title {
+            font-family: 'Playfair Display', serif;
+            /* ADDED THIS LINE */
+            font-size: 52pt;
+            font-weight: 900;
+            /* Made it bolder */
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+            border-bottom: 4px solid #2b2b2b;
+            padding-bottom: 5px;
+        }
+
+        /* Each page container fills exactly one printable A4 page to naturally create 4 pages */
+        .page {
+            height: 265mm;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            padding: 10px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin: 0;
+            padding: 0;
+            text-transform: uppercase;
+            font-weight: normal;
+            text-align: center;
+        }
+
+        /* --- Header Styles --- */
+        /* .newspaper-title {
+            font-size: 52pt;
+            font-weight: bold;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+            border-bottom: 4px solid #2b2b2b;
+            padding-bottom: 5px;
+        } */
+
+        .newspaper-meta {
+            font-size: 10pt;
+            display: table;
+            width: 100%;
+            border-bottom: 1px solid #2b2b2b;
+            margin-bottom: 15px;
+            padding: 4px 0;
+        }
+
+        .meta-col {
+            display: table-cell;
+            text-align: center;
+            width: 33.3%;
+            text-transform: uppercase;
+        }
+
+        /* --- Page 1 Styles --- */
+        .main-headline {
+            font-size: 38pt;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .cover-photo-placeholder {
+            width: 100%;
+            height: 140mm;
+            border: 2px dashed #666;
+            background-color: #ebe7db;
+            display: table;
+            margin-bottom: 15px;
+        }
+
+        .cover-photo-text {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 14pt;
+            color: #555;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .cover-story {
+            font-size: 12pt;
+            line-height: 1.5;
+            text-align: justify;
+            column-count: 2;
+            column-gap: 20px;
+        }
+
+        /* --- General Layout Styles --- */
+        .section-header {
+            font-size: 24pt;
+            font-weight: bold;
+            border-top: 2px solid #2b2b2b;
+            border-bottom: 2px solid #2b2b2b;
+            padding: 8px 0;
+            margin: 15px 0 20px 0;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: table;
+            width: 100%;
+        }
+
+        .col-half {
+            display: table-cell;
+            width: 50%;
+            padding: 0 15px;
+            vertical-align: top;
+        }
+
+        .col-half:first-child {
+            border-right: 1px solid #999;
+        }
+
+        /* --- Page 2 Styles --- */
+        .profile-title {
+            font-size: 18pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+
+        .body-text {
+            font-size: 11pt;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .drop-cap {
+            float: left;
+            font-size: 40pt;
+            line-height: 35pt;
+            padding-right: 8px;
+            font-weight: bold;
+            font-family: Georgia, serif;
+        }
+
+        /* --- Page 3 Styles (Games) --- */
+        .game-box {
+            border: 2px solid #2b2b2b;
+            padding: 15px;
+            background-color: #fbf9f3;
+            margin-bottom: 20px;
+        }
+
+        .game-title {
+            font-size: 16pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #666;
+            padding-bottom: 5px;
+        }
+
+        .sudoku-table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            border: 3px solid #2b2b2b;
+        }
+
+        .sudoku-table td {
+            width: 25px;
+            height: 25px;
+            border: 1px solid #888;
+            text-align: center;
+            font-size: 12pt;
+            font-family: Arial, sans-serif;
+        }
+
+        .sudoku-table td.thick-right {
+            border-right: 2px solid #2b2b2b;
+        }
+
+        .sudoku-table td.thick-bottom {
+            border-bottom: 2px solid #2b2b2b;
+        }
+
+        .guess-who-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .guess-who-list li {
+            margin-bottom: 10px;
+            font-size: 11pt;
+            border-bottom: 1px dotted #ccc;
+            padding-bottom: 4px;
+        }
+
+        /* --- Page 4 Styles (Itinerary) --- */
+        .itinerary-container {
+            width: 80%;
+            margin: 0 auto;
+            border: 2px solid #2b2b2b;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        .event-row {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .event-time {
+            display: table-cell;
+            width: 30%;
+            font-weight: bold;
+            font-size: 14pt;
+            text-align: right;
+            padding-right: 20px;
+            vertical-align: middle;
+        }
+
+        .event-details {
+            display: table-cell;
+            width: 70%;
+            border-left: 2px solid #2b2b2b;
+            padding-left: 20px;
+            vertical-align: middle;
+        }
+
+        .event-name {
+            font-size: 16pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .event-loc {
+            font-size: 11pt;
+            font-style: italic;
+            color: #555;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 14pt;
+            font-style: italic;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #2b2b2b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1: COVER -->
+    <div class="page">
+        <h1 class="newspaper-title">THE WEDDING TIMES</h1>
+        <div class="newspaper-meta">
+            <div class="meta-col" style="text-align: left;">VOL. 1, ISSUE 1</div>
+            <div class="meta-col">TUESDAY, DECEMBER 1, 2026</div>
+            <div class="meta-col" style="text-align: right;">LONAVALA EDITION</div>
+        </div>
+
+        <h2 class="main-headline">AARSH & DEVIKA TIE THE KNOT!</h2>
+
+        <div class="cover-photo-placeholder">
+            <div class="cover-photo-text">
+                [ Insert Full Page Picture of Aarsh & Devika Here ]<br>
+                <span style="font-size: 10pt; font-style: normal; margin-top:10px; display:inline-block;">A beautiful
+                    couple preparing for their forever.</span>
+            </div>
+        </div>
+
+        <div class="cover-story">
+            <span class="drop-cap">A</span>fter an incredible journey together, we are thrilled to announce our upcoming
+            wedding. We have spent the last few months deeply involved in planning our dream celebration, and we are
+            beyond excited to finally share this weekend with our closest family and friends. This newspaper serves as
+            your official guide to the festivities. Inside, you will find our story, fun facts, some brain-teasers to
+            keep you entertained between events, and the complete itinerary for the weekend. From the lively Sangeet to
+            the sacred wedding rituals, every moment has been curated with love. We cannot wait to celebrate our union
+            surrounded by the people who mean the world to us. Turn the page to dive into the world of Aarsh and Devika!
+        </div>
+    </div>
+
+    <!-- PAGE 2: FUN FACTS & LOVE STORY -->
+    <!-- <div class="page">
+        <h2 class="section-header">THE INSIDE SCOOP</h2>
+
+        <div class="row">
+            <div class="col-half">
+                <h3 class="profile-title">Meet the Groom</h3>
+                <p class="body-text">
+                    <strong>Aarsh Trivedi</strong> is a man of many talents. By day, he is a seasoned software developer
+                    with seven years of experience, expertly navigating lines of code. But there is much more to Aarsh
+                    than technology.
+                </p>
+                <p class="body-text">
+                    A dedicated singer, Aarsh can often be found lost in music for the most of the time. When he isn't
+                    pounding the pavement or coding, he is a passionate singer who beautifully renders Bollywood
+                    classics and the intricate notes of the Tilak Kamod Raag. A true cinephile, you might catch him
+                    analyzing the psychological depths of movies like <em>Interstellar</em>, <em>Whiplash</em>, or
+                    <em>Enemy</em>. Oh, and he's always ready for his next international adventure, with his passport
+                    proudly stamped from Spain to Singapore.
+                </p>
+            </div>
+            <div class="col-half">
+                <h3 class="profile-title">Meet the Bride</h3>
+                <p class="body-text">
+                    <strong>Devika Nair</strong> brings grace, joy, and a brilliant spark to everything she does. Known
+                    for her impeccable taste and warm heart, Devika is the perfect complement to Aarsh's adventurous
+                    spirit.
+                </p>
+                <p class="body-text">
+                    While Aarsh might be planning out the intricacies of a new software architecture, Devika is the
+                    visionary who turns their shared dreams into reality. She loves a good evening spent with friends,
+                    has an eye for beautiful details, and shares a deep love for family and traditions. Whether they are
+                    out exploring a new city, tasting local cuisines, or just relaxing at home, Devika’s vibrant
+                    personality lights up every room she walks into. Her infectious laughter is one of Aarsh's favorite
+                    sounds in the world.
+                </p>
+            </div>
+        </div>
+
+        <div style="margin-top: 20mm; padding: 20px; border: 1px solid #2b2b2b; background-color: #fff;">
+            <h3 class="profile-title" style="text-align: center; text-decoration:none; margin-bottom: 15px;">Our Love
+                Story</h3>
+            <p class="body-text" style="column-count: 2; column-gap: 20px; text-align: justify;">
+                Every great romance begins with a spark. For Aarsh and Devika, that spark quickly grew into an
+                unbreakable bond. Navigating busy careers, their mutual respect and shared values laid a strong
+                foundation. Through countless conversations that stretched late into the night, they discovered a shared
+                vision for the future. From quiet dinners to celebrating major milestones, every moment spent together
+                solidified what they already knew in their hearts: they were meant to be. Aarsh's adventurous drive
+                matched perfectly with Devika's loving nature. When the time came to take the next step, the proposal
+                was nothing short of magical—a perfect reflection of their unique journey. Now, as they prepare to
+                exchange vows in Surat, they look forward to a lifetime of laughter, travel, and unconditional love.
+            </p>
+        </div>
+    </div> -->
+    <!-- Section Header -->
+    <h2 class="text-4xl font-bold border-y-4 border-gray-900 py-3 my-6 tracking-widest text-center uppercase">
+        The Inside Scoop
+    </h2>
+
+    <!-- Two Column Layout -->
+    <div class="grid grid-cols-2 gap-8 mt-6">
+        <!-- Groom Column -->
+        <div class="pr-4 border-r border-gray-400">
+            <h3 class="text-2xl font-bold mb-3 underline decoration-gray-400 underline-offset-4">Meet the Groom</h3>
+            <p class="text-justify leading-relaxed text-gray-800 mb-4">
+                <strong>Aarsh Trivedi</strong> is a man of many talents. By day, he is a seasoned software developer
+                with seven years of experience. But there is much more to Aarsh than technology. A dedicated singer,
+                Aarsh can often be found lost in music for the most of the time. When he isn't pounding the pavement or
+                coding, he is a passionate singer who beautifully renders Bollywood classics and the intricate notes of
+                the Tilak Kamod Raag. A true cinephile, you might catch him analyzing the psychological depths of movies
+                like <em>Interstellar</em>, <em>Whiplash</em>, or <em>Enemy</em>. Oh, and he's always ready for his next
+                international adventure, with his passport proudly stamped from Spain to Singapore.
+            </p>
+        </div>
+
+        <!-- Bride Column -->
+        <div class="pl-4">
+            <h3 class="text-2xl font-bold mb-3 underline decoration-gray-400 underline-offset-4">Meet the Bride</h3>
+            <p class="text-justify leading-relaxed text-gray-800 mb-4">
+                <strong>Devika Nair</strong> brings grace, joy, and a brilliant spark to everything she does . Known for
+                her impeccable taste and warm heart, Devika is the perfect complement to Aarsh's adventurous spirit.
+                While Aarsh might be planning out the intricacies of a new software architecture, Devika is the
+                visionary who turns their shared dreams into reality. She loves a good evening spent with friends, has
+                an eye for beautiful details, and shares a deep love for family and traditions. Whether they are out
+                exploring a new city, tasting local cuisines, or just relaxing at home, Devika’s vibrant personality
+                lights up every room she walks into. Her infectious laughter is one of Aarsh's favorite sounds in the
+                world.
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 3: GAMES -->
+    <div class="page">
+        <h2 class="section-header">THE WEDDING GAMES</h2>
+
+        <div class="row">
+            <div class="col-half">
+                <div class="game-box">
+                    <h3 class="game-title">Guess Who?</h3>
+                    <p style="font-size:10pt; font-style:italic; margin-bottom:10px;">Who fits the description better?
+                        Aarsh (A) or Devika (D)?</p>
+                    <ul class="guess-who-list">
+                        <li>1. Who is the better singer? ________</li>
+                        <li>2. Who takes longer to get ready? ________</li>
+                        <li>3. Who is more likely to run a marathon? ________</li>
+                        <li>4. Who actually said "I love you" first? ________</li>
+                        <li>5. Who is the bigger movie buff? ________</li>
+                        <li>6. Who is the master of travel planning? ________</li>
+                        <li>7. Who is the better cook? ________</li>
+                        <li>8. Who proposed to who? ________</li>
+                    </ul>
+                </div>
+
+                <div class="game-box" style="margin-top: 20px;">
+                    <h3 class="game-title">Word Scramble</h3>
+                    <ul class="guess-who-list">
+                        <li>1. O V L E ________</li>
+                        <li>2. I R G N S ________</li>
+                        <li>3. G A I M E A R R ________</li>
+                        <li>4. Y H N O O N E M O ________</li>
+                        <li>5. T U R A S ________</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-half">
+                <div class="game-box" style="height: 100%;">
+                    <h3 class="game-title">Wedding Sudoku</h3>
+                    <p style="font-size:10pt; font-style:italic; text-align:center; margin-bottom:15px;">Take a break
+                        and challenge your mind!</p>
+                    <table class="sudoku-table">
+                        <tr>
+                            <td>5</td>
+                            <td>3</td>
+                            <td class="thick-right"></td>
+                            <td></td>
+                            <td>7</td>
+                            <td class="thick-right"></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td></td>
+                            <td class="thick-right"></td>
+                            <td>1</td>
+                            <td>9</td>
+                            <td class="thick-right">5</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="thick-bottom"></td>
+                            <td class="thick-bottom">9</td>
+                            <td class="thick-bottom thick-right">8</td>
+                            <td class="thick-bottom"></td>
+                            <td class="thick-bottom"></td>
+                            <td class="thick-bottom thick-right"></td>
+                            <td class="thick-bottom"></td>
+                            <td class="thick-bottom">6</td>
+                            <td class="thick-bottom"></td>
+                        </tr>
+
+                        <tr>
+                            <td>8</td>
+                            <td></td>
+                            <td class="thick-right"></td>
+                            <td></td>
+                            <td>6</td>
+                            <td class="thick-right"></td>
+                            <td></td>
+                            <td></td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td></td>
+                            <td class="thick-right"></td>
+                            <td>8</td>
+                            <td></td>
+                            <td class="thick-right">3</td>
+                            <td></td>
+                            <td></td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td class="thick-bottom">7</td>
+                            <td class="thick-bottom"></td>
+                            <td class="thick-bottom thick-right"></td>
+                            <td class="thick-bottom"></td>
+                            <td class="thick-bottom">2</td>
+                            <td class="thick-bottom thick-right"></td>
+                            <td class="thick-bottom"></td>
+                            <td class="thick-bottom"></td>
+                            <td class="thick-bottom">6</td>
+                        </tr>
+
+                        <tr>
+                            <td></td>
+                            <td>6</td>
+                            <td class="thick-right"></td>
+                            <td></td>
+                            <td></td>
+                            <td class="thick-right"></td>
+                            <td>2</td>
+                            <td>8</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td class="thick-right"></td>
+                            <td>4</td>
+                            <td>1</td>
+                            <td class="thick-right">9</td>
+                            <td></td>
+                            <td></td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td class="thick-right"></td>
+                            <td></td>
+                            <td>8</td>
+                            <td class="thick-right"></td>
+                            <td></td>
+                            <td>7</td>
+                            <td>9</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: ITINERARY -->
+    <div class="page">
+        <h2 class="section-header">WEDDING FESTIVITIES</h2>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h3 style="font-size: 18pt; letter-spacing: 1px;">LONAVALA</h3>
+            <p style="font-size: 12pt; color: #555; margin-top: 5px;">Lonavala, Maharashtra</p>
+        </div>
+
+        <!-- <div class="itinerary-container"> -->
+            <div class="max-w-4xl mx-auto border-4 border-gray-900 p-8 bg-white mt-8">
+
+
+
+                <div class="flex items-center mb-8">
+                    <div class="w-1/3 text-right pr-6 text-2xl font-black text-gray-800">09:00 AM</div>
+                    <div class="w-2/3 border-l-4 border-gray-900 pl-6 py-2">
+                        <div class="text-xl font-bold uppercase tracking-wide">Haldi Ceremony</div>
+                        <div class="event-loc">Poolside Lawn</div>
+                        <p class="text-sm text-gray-700">Dress Code: Shades of Yellow. Get ready to be messy!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8">
+                    <div class="w-1/3 text-right pr-6 text-2xl font-black text-gray-800">06:00 PM</div>
+                    <div class="w-2/3 border-l-4 border-gray-900 pl-6 py-2">
+                        <div class="text-xl font-bold uppercase tracking-wide">Sangeet Night</div>
+                        <div class="event-loc">Grand Banquet Hall</div>
+                        <p class="text-sm text-gray-700">An evening of music, dance, and celebration. Watch
+                            the couple perform!</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8">
+                    <div class="w-1/3 text-right pr-6 text-2xl font-black text-gray-800">10:00 AM</div>
+                    <div class="w-2/3 border-l-4 border-gray-900 pl-6 py-2">
+                        <div class="text-xl font-bold uppercase tracking-wide">Baraat Procession</div>
+                        <div class="event-loc">Main Entrance</div>
+                        <p class="text-sm text-gray-700">Join the groom as we dance our way to the venue.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8">
+                    <div class="w-1/3 text-right pr-6 text-2xl font-black text-gray-800">11:30 AM</div>
+                    <div class="w-2/3 border-l-4 border-gray-900 pl-6 py-2">
+                        <div class="text-xl font-bold uppercase tracking-wide">Wedding Ceremony</div>
+                        <div class="event-loc">The Royal Mandap</div>
+                        <p class="text-sm text-gray-700">The traditional pheras and exchanging of vows.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-8">
+                    <div class="w-1/3 text-right pr-6 text-2xl font-black text-gray-800">07:30 PM</div>
+                    <div class="w-2/3 border-l-4 border-gray-900 pl-6 py-2">
+                        <div class="text-xl font-bold uppercase tracking-wide">Grand Reception</div>
+                        <div class="event-loc">Diamond Ballroom</div>
+                        <p class="text-sm text-gray-700">Dinner, toasts, and celebrating the newlyweds.</p>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    Thank you for being a part of our special day.<br>We wouldn't want to celebrate without you!
+                </div>
+            </div>
+        <!-- </div> -->
+    </div>
+</body>
+
+</html>
